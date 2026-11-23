@@ -10,4 +10,11 @@
     <ProjectReference Include="..\QRGuard.Core\QRGuard.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup Condition="Exists('..\..\data\models\qrguard-url-model.zip')">
+    <Content Include="..\..\data\models\qrguard-url-model.zip" Link="data\models\qrguard-url-model.zip">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
 </Project>

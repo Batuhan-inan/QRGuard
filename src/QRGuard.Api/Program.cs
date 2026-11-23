@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using QRGuard.Api.Endpoints;
@@ -8,7 +9,34 @@ using QRGuard.Core.ML;
 using QRGuard.Core.Parsing;
 using QRGuard.Core.Security;
 
-var builder = WebApplication.CreateBuilder(args);
+var skipBrowser = args.Any(a => a.Equals("--no-browser", StringComparison.OrdinalIgnoreCase) ||
+                              a.Equals("--no-browser=true", StringComparison.OrdinalIgnoreCase)) ||
+                  string.Equals(Environment.GetEnvironmentVariable("QRGUARD_NO_BROWSER"), "1", StringComparison.Ordinal);
+
+var hostArgs = args
+    .Where(a => !a.Equals("--no-browser", StringComparison.OrdinalIgnoreCase) &&
+                !a.Equals("--no-browser=true", StringComparison.OrdinalIgnoreCase))
+    .ToArray();
+
+var baseWwwRoot = Path.Combine(AppContext.BaseDirectory, "wwwroot");
+var builder = Directory.Exists(baseWwwRoot)
+    ? WebApplication.CreateBuilder(new WebApplicationOptions
+    {
+        Args = hostArgs,
+        ContentRootPath = AppContext.BaseDirectory,
+        WebRootPath = baseWwwRoot
+    })
+    : WebApplication.CreateBuilder(hostArgs);
+
+var hasExplicitUrls =
+    hostArgs.Any(a => a.Equals("--urls", StringComparison.OrdinalIgnoreCase) ||
+                      a.StartsWith("--urls=", StringComparison.OrdinalIgnoreCase)) ||
+    !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("ASPNETCORE_URLS"));
+
+if (!hasExplicitUrls)
+{
+    builder.WebHost.UseUrls("http://localhost:5050");
+}
 
 builder.Services.ConfigureHttpJsonOptions(options =>
 {
@@ -56,6 +84,29 @@ app.UseStaticFiles();
 app.MapAnalyzeEndpoints();
 app.MapExperimentEndpoints(resolvedExperimentLogPath);
 
+app.Lifetime.ApplicationStarted.Register(() =>
+{
+    var launchUrl = app.Urls.FirstOrDefault() ?? "http://localhost:5050";
+    launchUrl = launchUrl
+        .Replace("://0.0.0.0:", "://localhost:", StringComparison.OrdinalIgnoreCase)
+        .Replace("://[::]:", "://localhost:", StringComparison.OrdinalIgnoreCase);
+
+    Console.WriteLine($"QRGuard başlatıldı: {launchUrl}");
+    Console.WriteLine("Kapatmak için bu pencereyi kapatabilir veya Ctrl + C tuşlarına basabilirsiniz.");
+
+    if (!skipBrowser)
+    {
+        try
+        {
+            Process.Start(new ProcessStartInfo(launchUrl) { UseShellExecute = true });
+        }
+        catch
+        {
+            // Tarayıcı otomatik açılamasa bile sunucu çalışmaya devam eder.
+        }
+    }
+});
+
 app.Run();
 
 static string? FindRepoRoot(string startDirectory)
@@ -83,6 +134,7 @@ static string ResolveRepoRelativePath(string configuredPath, string contentRoot,
 
     var candidates = new List<string>
     {
+        Path.GetFullPath(configuredPath, AppContext.BaseDirectory),
         Path.GetFullPath(configuredPath, Directory.GetCurrentDirectory()),
         Path.GetFullPath(configuredPath, contentRoot)
     };
