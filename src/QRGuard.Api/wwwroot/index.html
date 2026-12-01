@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,6 +9,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
   <script type="module" src="js/app.js"></script>
 </head>
+
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
@@ -25,32 +27,35 @@
   <main class="container main-stack">
     <section class="card input-card" aria-labelledby="input-heading">
       <div class="section-head">
-        <h2 id="input-heading">1. QR İçeriğini Yükle (Bağlantı Açılmaz)</h2>
+        <h2 id="input-heading">1. QR İçeriğini Yükle</h2>
         <span class="zero-click-pill">İstemci Tarafında Lokal Çözümleme</span>
       </div>
 
       <div class="tabs" role="tablist" aria-label="QR Giriş Yöntemi">
-        <button type="button" class="tab-btn active" data-tab="manual" role="tab" aria-selected="true">Manuel Giriş</button>
+        <button type="button" class="tab-btn active" data-tab="manual" role="tab" aria-selected="true">Manuel
+          Giriş</button>
         <button type="button" class="tab-btn" data-tab="image" role="tab" aria-selected="false">Görsel Yükle</button>
         <button type="button" class="tab-btn" data-tab="camera" role="tab" aria-selected="false">Kamera Tara</button>
       </div>
 
       <div id="tab-manual" class="tab-panel active">
-        <label for="manual-payload-input" class="field-label">QR kod içeriği (URL, Wi-Fi, SMS, Tel veya ham metin)</label>
-        <textarea
-          id="manual-payload-input"
-          rows="3"
-          placeholder="Örn: https://bit.ly/3xYzAbC veya WIFI:T:WPA;S:Misafir;P:12345;;"
-          spellcheck="false"></textarea>
+        <label for="manual-payload-input" class="field-label">QR kod içeriği (URL, Wi-Fi, SMS, Tel veya ham
+          metin)</label>
+        <textarea id="manual-payload-input" rows="3"
+          placeholder="Örn: https://bit.ly/3xYzAbC veya WIFI:T:WPA;S:Misafir;P:12345;;" spellcheck="false"></textarea>
 
         <div class="samples-bar">
           <span class="samples-label">Hızlı Test Örnekleri:</span>
-          <button type="button" class="sample-chip" data-sample="https://www.google.com/search?q=qr+security">Güvenli URL</button>
+          <button type="button" class="sample-chip" data-sample="https://www.google.com/search?q=qr+security">Güvenli
+            URL</button>
           <button type="button" class="sample-chip" data-sample="https://bit.ly/3xYzAbC">Kısaltılmış URL</button>
-          <button type="button" class="sample-chip" data-sample="https://paypa1-secure-check-now.xyz/login">Marka Taklidi</button>
-          <button type="button" class="sample-chip" data-sample="http://192.168.1.50:8080/login/verify">IP + Port</button>
+          <button type="button" class="sample-chip" data-sample="https://paypa1-secure-check-now.xyz/login">Marka
+            Taklidi</button>
+          <button type="button" class="sample-chip" data-sample="http://192.168.1.50:8080/login/verify">IP +
+            Port</button>
           <button type="button" class="sample-chip" data-sample="http://127.0.0.1/admin">SSRF Girişimi</button>
-          <button type="button" class="sample-chip" data-sample="WIFI:T:WPA;S:Misafir_Agi;P:12345678;;">Wi-Fi QR</button>
+          <button type="button" class="sample-chip" data-sample="WIFI:T:WPA;S:Misafir_Agi;P:12345678;;">Wi-Fi
+            QR</button>
         </div>
       </div>
 
@@ -59,7 +64,8 @@
           <p>QR kod içeren görseli buraya sürükleyin veya seçin</p>
           <label class="secondary-btn" for="qr-image-input">Görsel Dosyası Seç</label>
           <input id="qr-image-input" type="file" accept="image/*" hidden />
-          <p id="image-decode-status" class="muted-note">Çözümleme tamamen tarayıcınız içinde yapılır; hiçbir bağlantı otomatik açılmaz.</p>
+          <p id="image-decode-status" class="muted-note">Çözümleme tamamen tarayıcınız içinde yapılır; hiçbir bağlantı
+            otomatik açılmaz.</p>
         </div>
       </div>
 
@@ -70,7 +76,8 @@
             <button type="button" id="camera-start-btn" class="secondary-btn">Kamerayı Başlat</button>
             <button type="button" id="camera-stop-btn" class="secondary-btn" hidden>Kamerayı Durdur</button>
           </div>
-          <p id="camera-status" class="muted-note">Kamera görüntüsü cihazınızdan dışarı gönderilmez; QR okunduğunda kamera durur ve analiz başlar.</p>
+          <p id="camera-status" class="muted-note">Kamera görüntüsü cihazınızdan dışarı gönderilmez; QR okunduğunda
+            kamera durur ve analiz başlar.</p>
         </div>
       </div>
 
@@ -104,4 +111,5 @@
     </section>
   </main>
 </body>
+
 </html>
